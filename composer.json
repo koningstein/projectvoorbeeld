@@ -1,0 +1,11 @@
+{
+    "name": "marcel/vboopproject",
+    "autoload": {
+        "psr-4": {
+            "Vboopproject\\": "src/"
+        }
+    },
+    "require": {
+        "smarty/smarty": "^5.7"
+    }
+}
