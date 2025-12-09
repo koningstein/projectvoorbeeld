@@ -5,6 +5,7 @@ require "vendor/autoload.php";
 // use Classes
 use Smarty\Smarty;
 use Vboopproject\User;
+use Vboopproject\UserList;
 
 // session starten nadat de classes zijn ingeladen
 session_start();
@@ -16,8 +17,9 @@ $template->setCompileDir('templates_c');
 
 // objecten maken die uit de session komen
 
-
+$userList = $_SESSION['userList'] ?? new UserList();
 $page = $_GET['page'] ?? 'home';
+
 switch ($page) {
     case 'home':
         $template->display('home.tpl');
@@ -34,6 +36,8 @@ switch ($page) {
             // user aanmaken
             $user = new User();
             $user->setUser($_POST['username'], $_POST['email'], $_POST['password']);
+            // user toevoegen aan lijst
+            $userList->addUser($user);
 
             $template->assign('message', "User {$user->getUsername()} is aangemaakt!");
             $template->display('registered.tpl');
@@ -51,5 +55,10 @@ switch ($page) {
     default:
 
 }
+
+$_SESSION['userList'] = $userList;
+
+echo "<pre>";
+var_dump($_SESSION['userList']);
 
 // objecten in session zet
